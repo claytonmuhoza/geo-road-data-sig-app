@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: 'postgis/postgis:17-3.5'
+    container_name: geoenergy-postgis
+    env_file:
+      - .env
+    environment:
+       POSTGRES_DB: geoenergy
+       POSTGRES_USER: geo
+       POSTGRES_PASSWORD: geo
+    ports:
+      - '5433:5432'
+    volumes:
+      - ./postgis/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "geo", "-d", "geoenergy" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
