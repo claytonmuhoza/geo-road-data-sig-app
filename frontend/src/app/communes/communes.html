@@ -1,0 +1,37 @@
+<form (submit)="$event.preventDefault(); onSearch()" class="search-form">
+  <input [(ngModel)]="q" name="q" placeholder="Rechercher (nom, INSEE)" />
+  <button matButton="outlined" (click)="onSearch()">Rechercher</button>
+</form>
+<div>
+  {{q()}}
+</div>
+<div class="container" style="padding: 24px;">
+  <h1>Communes de France</h1>
+  @if (loading()){
+    <div>Chargement…</div>
+  }
+  @if(error()){
+    <div >{{ error() }}</div>
+  }
+
+  @if (!loading() && !error()) {
+        <section class="communes-list-container">
+          @for (c of data()?.content ?? []; track c.id) {
+            <app-communes-list-item [commune]="c"></app-communes-list-item>
+          }
+        </section>
+  }
+  @if (data()){
+    <div class="pagination-container">
+      @if (!data()?.first){
+        <button matButton="filled" (click)="prevPage()" [disabled]="data()?.first">Précédent</button>
+      }
+      <span>Page {{ (data()?.number ?? 0) + 1}}</span>
+      @if (!data()?.last){
+      <button matButton="filled" (click)="nextPage()" [disabled]="data()?.last">Suivant</button>
+      }
+    </div>
+
+  }
+
+</div>

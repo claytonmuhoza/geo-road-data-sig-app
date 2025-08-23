@@ -1,0 +1,7 @@
+<mat-card class="commune-item-card">
+  <mat-card-title>{{commune().nom}}</mat-card-title>
+  <mat-card-subtitle>Code Insee - {{commune().codeInsee}}</mat-card-subtitle>
+  <mat-card-actions>
+    <a matButton="outlined" [routerLink]="['/communes',commune().codeInsee]">voir</a>
+  </mat-card-actions>
+</mat-card>

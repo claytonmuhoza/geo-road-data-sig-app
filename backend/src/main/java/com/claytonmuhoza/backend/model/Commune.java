@@ -13,7 +13,7 @@ public class Commune {
      @Column(name = "nom", nullable = false, length = 100)
     private String nom;
      @Column(name = "geom", columnDefinition = "geometry(MultiPolygon,2154)")
-    private Geometry geom;
+    private String geom;
 
 
      public Long getId() {
@@ -40,11 +40,11 @@ public class Commune {
          this.nom = name;
      }
 
-     public Geometry getGeom() {
+     public String getGeom() {
          return geom;
      }
 
-     public void setGeom(Geometry geometry) {
+     public void setGeom(String geometry) {
          this.geom = geometry;
      }
  }
