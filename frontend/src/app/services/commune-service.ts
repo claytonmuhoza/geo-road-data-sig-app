@@ -1,8 +1,9 @@
 import {inject, Injectable} from '@angular/core';
-import {environment} from '../environment/environment';
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Observable} from 'rxjs';
-import {Commune, CommuneItem, Slice} from '../Model/Commune';
+import {Commune, CommuneItem} from '../../model/Commune';
+import {Slice} from '../../model/Slice';
+import {environment} from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'

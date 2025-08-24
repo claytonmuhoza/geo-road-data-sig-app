@@ -1,0 +1,16 @@
+<section class="route-statistique">
+  <h3>Données statistiques sur les routes de la commune</h3>
+  @if (statistiques().length == 0)
+  {
+    <p>Aucune statistique pour cette commune</p>
+  }
+  @else{
+    @for (route of statistiques(); track route.type) {
+      <mat-card class="route-statistique-card">
+        <mat-card-title>{{route.type | titlecase }}</mat-card-title>
+        <mat-card-subtitle>Nombre de routes : {{route.nombre}}</mat-card-subtitle>
+      </mat-card>
+    }
+  }
+
+</section>

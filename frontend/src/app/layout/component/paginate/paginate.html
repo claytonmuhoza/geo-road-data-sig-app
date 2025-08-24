@@ -1,0 +1,9 @@
+<div class="pagination-container">
+  @if (!this.first()){
+    <button matButton="filled" (click)="prevPage()" [disabled]="first()">Précédent</button>
+  }
+  <span>Page {{ page() + 1}}</span>
+  @if (!this.last()){
+    <button matButton="filled" (click)="nextPage()" [disabled]="last()">Suivant</button>
+  }
+</div>

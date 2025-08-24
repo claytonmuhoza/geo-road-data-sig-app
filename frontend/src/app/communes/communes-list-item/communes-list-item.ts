@@ -1,6 +1,6 @@
 import {Component, input, signal} from '@angular/core';
 import {MatCard, MatCardActions, MatCardSubtitle, MatCardTitle} from '@angular/material/card';
-import {CommuneItem} from '../../Model/Commune';
+import {CommuneItem} from '../../../model/Commune';
 import {RouterLink} from '@angular/router';
 import {MatButton} from '@angular/material/button';
 

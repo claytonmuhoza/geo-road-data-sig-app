@@ -1,0 +1,4 @@
+<form (submit)="$event.preventDefault(); onSearch()" class="search-form">
+  <input [(ngModel)]="query" name="search-commune-query" placeholder="Rechercher (nom, INSEE)" />
+  <button matButton="outlined" (click)="onSearch()">Rechercher</button>
+</form>

@@ -1,17 +1,21 @@
-import {Component, effect, inject, signal} from '@angular/core';
+import {Component, computed, effect, inject, signal} from '@angular/core';
 import {CommuneService} from '../services/commune-service';
-import {CommuneItem, Slice} from '../Model/Commune';
-import {RouterLink} from '@angular/router';
+import {CommuneItem} from '../../model/Commune';
 import {CommunesListItem} from './communes-list-item/communes-list-item';
 import {FormsModule} from '@angular/forms';
 import {MatButton} from '@angular/material/button';
+import {Paginate} from '../layout/component/paginate/paginate';
+import {CommunesSearchForm} from './communes-search-form/communes-search-form';
+import {Slice} from '../../model/Slice';
 
 @Component({
   selector: 'app-communes',
   imports: [
     CommunesListItem,
     FormsModule,
-    MatButton
+    MatButton,
+    Paginate,
+    CommunesSearchForm
   ],
   templateUrl: './communes.html',
   styleUrl: './communes.css'
@@ -21,11 +25,16 @@ export class Communes {
 
   page = signal(0);
   size = signal(20);
-  q = signal('');
+  query = signal('');
   loading = signal(false);
   data = signal<Slice<CommuneItem> | null>(null);
   error = signal<string | null>(null);
-
+  loadingOrError = computed(() => this.loading() && "Loading" || !!this.error() && this.error());
+  private params = computed(() => ({
+    page: this.page(),
+    size: this.size(),
+    q: this.query().trim()
+  }));
   constructor() {
     effect(() => {
       this.fetch();
@@ -35,18 +44,22 @@ export class Communes {
   fetch() {
     this.loading.set(true);
     this.error.set(null);
-    this.service.list(this.page(), this.size(), this.q())
+    this.service.list(this.page(), this.size(), this.query())
       .subscribe({
-        next: slice => { this.data.set(slice); this.loading.set(false); },
+        next: slice => { this.data.set(slice); this.loading.set(false);},
         error: err => { this.error.set('Impossible de charger les communes'); this.loading.set(false); }
       });
   }
 
   onSearch() {
-    this.page.set(0); // reset
+    this.page.set(0);
     this.fetch();
   }
-
-  nextPage() { if (!this.data()?.last) this.page.update(p => p + 1); }
-  prevPage() { if (!this.data()?.first && this.page() > 0) this.page.update(p => p - 1); }
+  updateQuery(q: string) {
+    this.query.set(q);
+    this.onSearch()
+  }
+  paginate(page: number) {
+    this.page.set(page);
+  }
 }

@@ -15,7 +15,7 @@ public interface RouteRepository extends JpaRepository<Route, Long> {
     @Query(value = """
         SELECT
         r.type AS type,
-        count(*) as quantite
+        count(*) as nombre
         FROM public.route r
         JOIN public.commune c ON r.geom && c.geom AND ST_Intersects(r.geom, c.geom)
         WHERE c.code_insee = :codeInsee

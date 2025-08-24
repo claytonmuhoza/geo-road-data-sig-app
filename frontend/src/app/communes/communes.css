@@ -4,24 +4,3 @@
   grid-gap: 1rem;
   grid-template-rows: repeat(auto-fill, minmax(3rem, 1fr));
 }
-.pagination-container{
-  margin-top: 1rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.pagination-container > *{
-  margin: 0 0.5rem;
-}
-.search-form{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 1rem;
-  gap: 1rem;
-}
-.search-form input{
-  display: block;
-  height: 2rem;
-  width: 20rem;
-}
