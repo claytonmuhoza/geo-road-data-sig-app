@@ -25,14 +25,5 @@ public class CommuneController {
                                           @RequestParam(value = "size", defaultValue = "20") int size) {
         return ResponseEntity.ok(communeService.findAllSlice(searchText,page, size));
     }
-    @GetMapping("byBbox")
-    public ResponseEntity<?> communesByBoundingBox(@RequestParam("bbox") String bbox,
-                                            @RequestParam(value = "limit", defaultValue = "500") int limit) {
-        try {
-            List<CommuneSlice> fc = communeService.findByBoundingBox(bbox, limit);
-            return ResponseEntity.ok(fc);
-        } catch (IllegalArgumentException ex) {
-            return ResponseEntity.badRequest().body(java.util.Map.of("error", ex.getMessage()));
-        }
-    }
+
 }

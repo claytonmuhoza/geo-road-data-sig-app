@@ -33,18 +33,4 @@ public interface CommuneRepository extends JpaRepository<Commune, Long> {
     """, nativeQuery = true)
     Slice<CommuneListItem> findAllSlice(String searchText, Pageable pageable);
 
-    @Query(value = """
-                select * from (SELECT c.id as id,
-                c.code_insee as codeInsee,
-                c.nom as nom,
-                ST_AsGeoJSON(ST_Transform(c.geom, 4326), 6, 1) as geomJson
-                FROM public.commune c
-                WHERE ST_Intersects(c.geom, ST_MakeEnvelope(:minx, :miny, :maxx, :maxy, 2154))) c2
-                LIMIT :limit
-    """, nativeQuery = true)
-    List<CommuneSlice> findWithinBoundingBox(@Param("minx") double minx,
-                                      @Param("miny") double miny,
-                                      @Param("maxx") double maxx,
-                                      @Param("maxy") double maxy,
-                                      @Param("limit") int limit);
 }
